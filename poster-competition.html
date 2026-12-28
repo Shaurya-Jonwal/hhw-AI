@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cognitron Poster Competition</title>
+  <meta name="claude:search"
+    content="Website for Cognitron, a school poster making competition on AI for neuroscience or biotechnology. It has topics, judging criteria, rules, a materials checklist, FAQ, countdown and registration form in a bold light brutalist style.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+  <style>
+    :root {
+      --bg: #f4f1e8;
+      --ink: #0b0b0f;
+      --blue: #2436ff;
+      --red: #ff4d1f;
+      --lime: #c8ff2e;
+      --white: #fff;
+      --mute: #45454f
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      border-radius: 0 !important
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 66px
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 'Space Grotesk', system-ui, sans-serif;
+      overflow-x: hidden
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .w {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 22px
+    }
+
+    section {
+      padding: 86px 0;
+      border-top: 3px solid var(--ink)
+    }
+
+    h1,
+    h2,
+    .big {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-weight: 700
+    }
+
+    h2 {
+      font-size: clamp(28px, 4.2vw, 42px);
+      line-height: 1.08;
+      margin-bottom: 36px
+    }
+
+    h3 {
+      font-size: 20px;
+      line-height: 1.3;
+      margin-bottom: 8px
+    }
+
+    .k {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 3px 12px;
+      font-size: 12px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      margin-bottom: 16px
+    }
+
+    .note {
+      margin: -18px 0 26px
+    }
+
+    .btn {
+      display: inline-block;
+      border: 3px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      padding: 14px 28px;
+      font: 700 14px 'Space Grotesk', sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      box-shadow: 6px 6px 0 var(--ink);
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .btn:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 3px 3px 0 var(--ink)
+    }
+
+    .btn.f {
+      background: var(--red)
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg);
+      border-bottom: 3px solid var(--ink)
+    }
+
+    nav .w {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 62px
+    }
+
+    .logo {
+      font: 700 20px 'Space Grotesk', sans-serif
+    }
+
+    .links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .links a:hover {
+      color: var(--blue)
+    }
+
+    @media(max-width:760px) {
+      .links a:not(:last-child) {
+        display: none
+      }
+    }
+
+    header {
+      background: var(--blue);
+      color: var(--white);
+      position: relative;
+      overflow: hidden
+    }
+
+    #net {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: .45
+    }
+
+    header .w {
+      position: relative;
+      padding-top: 80px;
+      padding-bottom: 80px
+    }
+
+    h1 {
+      font-size: clamp(40px, 12vw, 112px);
+      line-height: 1;
+      color: var(--lime);
+      margin: 14px 0 20px
+    }
+
+    .lead {
+      font-size: clamp(18px, 2vw, 21px);
+      max-width: 700px;
+      margin-bottom: 30px
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 44px
+    }
+
+    .clock {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    .clock div {
+      background: var(--white);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      min-width: 74px;
+      padding: 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase
+    }
+
+    .clock b {
+      display: block;
+      font-size: 30px
+    }
+
+    .facts {
+      background: var(--lime);
+      border-top: 3px solid var(--ink)
+    }
+
+    .facts .w {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      padding-top: 28px;
+      padding-bottom: 28px
+    }
+
+    .facts small {
+      display: block;
+      font-weight: 700;
+      letter-spacing: .2em;
+      font-size: 11px;
+      text-transform: uppercase
+    }
+
+    .facts b {
+      font-size: 19px;
+      line-height: 1.35;
+      display: block
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px
+    }
+
+    @media(max-width:760px) {
+      .two {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      gap: 22px
+    }
+
+    #credits .grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))
+    }
+
+    .card {
+      background: var(--white);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      padding: 26px;
+      box-shadow: 8px 8px 0 var(--ink);
+      transition: .2s
+    }
+
+    .card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 12px 12px 0 var(--red)
+    }
+
+    .card em {
+      display: block;
+      font: 700 28px 'Space Grotesk', sans-serif;
+      color: var(--blue);
+      margin-bottom: 12px
+    }
+
+    .card p {
+      color: var(--mute);
+      font-size: 16px
+    }
+
+    .dark {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    .dark .k {
+      background: var(--lime);
+      color: var(--ink)
+    }
+
+    .dark .card {
+      box-shadow: 8px 8px 0 var(--blue)
+    }
+
+    .dark .card:hover {
+      box-shadow: 12px 12px 0 var(--lime)
+    }
+
+    .red {
+      background: var(--red)
+    }
+
+    .big {
+      font-size: clamp(60px, 11vw, 120px);
+      line-height: 1
+    }
+
+    .big small {
+      font-size: .2em;
+      margin-left: 14px
+    }
+
+    ul.kit {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px
+    }
+
+    ul.kit label {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      padding: 14px 16px;
+      cursor: pointer
+    }
+
+    ul.kit input:checked+span {
+      text-decoration: line-through;
+      color: var(--mute)
+    }
+
+    input[type=checkbox],
+    input[type=radio] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      flex: none;
+      border: 3px solid var(--ink);
+      background: var(--white);
+      vertical-align: -4px;
+      margin-right: 8px;
+      cursor: pointer
+    }
+
+    input:checked {
+      background: var(--blue) !important;
+      box-shadow: inset 0 0 0 3px var(--white)
+    }
+
+    ol {
+      list-style: none;
+      border: 3px solid var(--ink);
+      background: var(--white);
+      counter-reset: r
+    }
+
+    ol li {
+      counter-increment: r;
+      display: flex;
+      gap: 24px;
+      padding: 22px;
+      border-bottom: 3px solid var(--ink)
+    }
+
+    ol li:last-child {
+      border: 0
+    }
+
+    ol li::before {
+      content: "0" counter(r);
+      font: 700 22px 'Space Grotesk', sans-serif;
+      color: var(--red);
+      min-width: 44px
+    }
+
+    ol li:hover {
+      background: var(--lime)
+    }
+
+    details.q {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      margin-bottom: 14px
+    }
+
+    details.q summary {
+      padding: 18px 20px;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    details.q p {
+      padding: 0 20px 18px;
+      color: var(--mute)
+    }
+
+    details.q[open] summary {
+      color: var(--blue)
+    }
+
+    form {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      box-shadow: 14px 14px 0 var(--blue);
+      padding: 34px;
+      display: grid;
+      gap: 22px;
+      max-width: 720px
+    }
+
+    fieldset {
+      border: 0
+    }
+
+    label,
+    legend {
+      font-weight: 700
+    }
+
+    input[type=text],
+    input[type=email] {
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px;
+      border: 3px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px 'Space Grotesk', sans-serif
+    }
+
+    .opts {
+      display: flex;
+      gap: 30px;
+      margin-top: 8px
+    }
+
+    #msg {
+      display: none;
+      background: var(--lime);
+      border: 3px solid var(--ink);
+      padding: 14px;
+      font-weight: 700
+    }
+
+    #msg.on {
+      display: block
+    }
+
+    @media(max-width:520px) {
+      form {
+        padding: 20px
+      }
+    }
+
+    footer {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 60px 0 28px;
+      font-size: 15px
+    }
+
+    .ft {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px
+    }
+
+    footer h4 {
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: 12px;
+      margin-bottom: 10px
+    }
+
+    .ft a {
+      display: block
+    }
+
+    .cp {
+      border-top: 2px solid #444;
+      margin-top: 40px;
+      padding-top: 20px
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="w"><a class="logo" href="#top">■ COGNITRON</a>
+      <div class="links"><a href="#about">About</a><a href="#tracks">Topics</a><a href="#prize">Prize</a><a
+          href="#steps">Steps</a><a href="#rules">Rules</a><a href="#faq">FAQ</a><a href="#register">Register →</a>
+      </div>
+    </div>
+  </nav>
+  <header id="top"><canvas id="net" aria-hidden="true"></canvas>
+    <div class="w">
+      <span class="k">Poster Making Competition</span>
+      <h1>COGNITRON</h1>
+      <p class="lead">AI for Neuroscience or Biotechnology. Turn a big scientific idea into a poster people stop to
+        read. Prize: $5,000 USD.</p>
+      <div class="row"><a class="btn f" href="#register">Register now</a><a class="btn" href="#tracks">Explore
+          topics</a></div>
+      <div class="clock" id="clock" role="group" aria-label="Time left until the event"></div>
+    </div>
+  </header>
+  <div class="facts">
+    <div class="w">
+      <div><small>Theme</small><b>AI for Neuroscience or Biotechnology</b></div>
+      <div><small>Date</small><b>Wednesday, 6 January 2027</b></div>
+      <div><small>Venue</small><b>Kendriya Vidyalaya, Andrews Ganj</b></div>
+      <div><small>Entry</small><b>Solo or team</b></div>
+    </div>
+  </div>
+  <section id="about" class="">
+    <div class="w"><span class="k">About the competition</span>
+      <h2>Science you can see</h2>
+      <div class="two">
+        <p>Artificial intelligence is changing how we study the brain and the living cell. It can find patterns in brain
+          recordings, predict the shapes of proteins and help researchers sort through huge amounts of medical data.</p>
+        <p>Cognitron asks you to explain one such idea on a single sheet. Show the problem, show how AI could help and
+          leave the viewer with a question worth thinking about. No coding and no lab are needed.</p>
+      </div>
+    </div>
+  </section>
+  <section id="tracks" class="dark">
+    <div class="w"><span class="k">Topics</span>
+      <h2>Four directions to explore</h2>
+      <div class="grid">
+        <article class="card"><em>01</em>
+          <h3>AI and the brain</h3>
+          <p>How AI reads brain signals, maps neurons or helps people communicate and move. Example angle: a
+            brain-computer interface that lets a paralysed person type.</p>
+        </article>
+        <article class="card"><em>02</em>
+          <h3>AI and medicine</h3>
+          <p>How AI helps scientists find new drugs or design proteins. Example angle: from a protein's shape to a new
+            treatment.</p>
+        </article>
+        <article class="card"><em>03</em>
+          <h3>Early detection</h3>
+          <p>How AI studies scans and test data to spot warning signs sooner, with doctors making the final call.
+            Example angle: screening for brain disorders.</p>
+        </article>
+        <article class="card"><em>04</em>
+          <h3>Responsible science</h3>
+          <p>Privacy of brain data, fairness and human control. Example angle: who should own the signals from your own
+            mind?</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="prize" class="red">
+    <div class="w"><span class="k">The prize</span>
+      <h2>Make it count</h2>
+      <div class="big">$5,000<small>USD</small></div>
+      <p class="lead">For the poster that brings the boldest idea to life.</p><a class="btn" href="#register">Compete
+        for it</a>
+    </div>
+  </section>
+  <section id="judging" class="">
+    <div class="w"><span class="k">Judging guide</span>
+      <h2>What a strong poster does</h2>
+      <div class="grid">
+        <article class="card"><em>01</em>
+          <h3>Theme match</h3>
+          <p>Is the link to AI in neuroscience or biotechnology clear at first glance?</p>
+        </article>
+        <article class="card"><em>02</em>
+          <h3>New ideas</h3>
+          <p>Does it show an original thought or a fresh way of looking at a problem?</p>
+        </article>
+        <article class="card"><em>03</em>
+          <h3>Power to inspire</h3>
+          <p>Would it make someone want to learn about neuroscience or biotechnology?</p>
+        </article>
+        <article class="card"><em>04</em>
+          <h3>Clarity and craft</h3>
+          <p>Is the message easy to read, well laid out and neatly made?</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="steps" class="dark">
+    <div class="w"><span class="k">How it works</span>
+      <h2>From sign-up to poster day</h2>
+      <div class="grid">
+        <article class="card"><em>01</em>
+          <h3>Register</h3>
+          <p>Fill in the form below as a solo participant or a team.</p>
+        </article>
+        <article class="card"><em>02</em>
+          <h3>Plan</h3>
+          <p>Pick a topic, read about it and practise a rough layout. Do not make the final poster in advance.</p>
+        </article>
+        <article class="card"><em>03</em>
+          <h3>Pack</h3>
+          <p>Collect every material you need. The school provides nothing.</p>
+        </article>
+        <article class="card"><em>04</em>
+          <h3>Create</h3>
+          <p>Come to Kendriya Vidyalaya, Andrews Ganj on 6 January 2027 and make your poster.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="kit" class="">
+    <div class="w"><span class="k">Checklist</span>
+      <h2>Pack your own kit</h2>
+      <p class="note">The school will not provide anything. Tick items as you pack them.</p>
+      <ul class="kit">
+        <li><label><input type="checkbox" id="k0"><span>Chart paper or drawing sheet</span></label></li>
+        <li><label><input type="checkbox" id="k1"><span>Pencils, eraser and sharpener</span></label></li>
+        <li><label><input type="checkbox" id="k2"><span>Ruler or scale</span></label></li>
+        <li><label><input type="checkbox" id="k3"><span>Sketch pens and markers</span></label></li>
+        <li><label><input type="checkbox" id="k4"><span>Colours of your choice</span></label></li>
+        <li><label><input type="checkbox" id="k5"><span>Brushes, palette and water cup if painting</span></label></li>
+        <li><label><input type="checkbox" id="k6"><span>Glue and scissors if using collage</span></label></li>
+        <li><label><input type="checkbox" id="k7"><span>A cloth to keep your space clean</span></label></li>
+      </ul>
+    </div>
+  </section>
+  <section id="rules" class="">
+    <div class="w"><span class="k">Rules</span>
+      <h2>Read before you draw</h2>
+      <ol>
+        <li>No ready-made posters. Your poster must be made at the event.</li>
+        <li>The poster must match the theme.</li>
+        <li>It should present new ideas.</li>
+        <li>It should encourage others to take an interest in neuroscience or biotechnology.</li>
+        <li>Bring everything you need. The school will not provide any materials.</li>
+      </ol>
+    </div>
+  </section>
+  <section id="faq" class="">
+    <div class="w"><span class="k">FAQ</span>
+      <h2>Quick answers</h2>
+      <details class="q">
+        <summary>Can I take part alone?</summary>
+        <p>Yes. Choose Solo in the form. You can also register as a team.</p>
+      </details>
+      <details class="q">
+        <summary>Do I need to know coding or AI?</summary>
+        <p>No. This is a poster competition. A clear idea and some reading are enough.</p>
+      </details>
+      <details class="q">
+        <summary>Can I bring a finished poster?</summary>
+        <p>No. Ready-made posters are not allowed.</p>
+      </details>
+      <details class="q">
+        <summary>Will the school give paper or colours?</summary>
+        <p>No. Bring all your own materials.</p>
+      </details>
+      <details class="q">
+        <summary>What is the prize?</summary>
+        <p>The prize is $5,000 USD.</p>
+      </details>
+    </div>
+  </section>
+  <section id="register" class="">
+    <div class="w"><span class="k">Registration</span>
+      <h2>Claim your spot</h2>
+      <form id="reg">
+        <label>Name<input type="text" id="name" name="name" required autocomplete="name"></label>
+        <label>Email<input type="email" id="email" name="email" required autocomplete="email"></label>
+        <fieldset>
+          <legend>Participation</legend>
+          <div class="opts"><label><input type="radio" id="solo" name="type" value="Solo"
+                checked>Solo</label><label><input type="radio" id="team" name="type" value="Team">Team</label></div>
+        </fieldset>
+        <label id="mw" hidden>Team members' names<input type="text" id="members" name="members"
+            placeholder="Separate names with commas"></label>
+        <details>
+          <summary>Terms and conditions</summary>I will follow all competition rules, make my poster at the event, bring
+          my own materials and accept the judges' decision. My name and email will be used only to run this competition.
+        </details>
+        <label><input type="checkbox" id="agree" required>I agree to the terms and conditions</label>
+        <button class="btn f" type="submit">Submit registration</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <section id="credits" class="dark">
+    <div class="w"><span class="k">Credits</span>
+      <h2>The people behind it</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Dr. Ananya Rao</h3>
+          <p>Science mentor</p>
+        </article>
+        <article class="card">
+          <h3>Kabir Mehta</h3>
+          <p>Event coordinator</p>
+        </article>
+        <article class="card">
+          <h3>Shaurya Jonwal</h3>
+          <p>Website and event design</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="w">
+      <div class="ft">
+        <div id="info">
+          <h4>Info</h4>
+          <p>Cognitron<br>6 January 2027<br>Kendriya Vidyalaya, Andrews Ganj</p>
+        </div>
+        <div>
+          <h4>About competition</h4><a href="#about">About</a><a href="#rules">Rules</a><a href="#credits">Credits</a>
+        </div>
+        <div>
+          <h4>Register</h4><a href="#register">Registration form</a><a href="#kit">Materials checklist</a>
+        </div>
+        <div id="support">
+          <h4>Support</h4>
+          <p>Ask your class teacher or the event coordinator at school.</p><a href="#faq">Read the FAQ</a>
+        </div>
+      </div>
+      <p class="cp">© 2026 Shaurya-Jonwal. All rights reserved.</p>
+    </div>
+  </footer>
+  <script>
+    /* To collect real registrations, paste a form endpoint URL here (for example from Formspree) and host this file on your own site. */
+    const FORM_ENDPOINT = "";
+    const $ = id => document.getElementById(id);
+    const sync = () => { const t = $('team').checked; $('mw').hidden = !t; $('members').required = t };
+    $('reg').addEventListener('change', sync);
+    $('reg').addEventListener('submit', async e => {
+      e.preventDefault(); const f = e.target, m = $('msg'), say = t => { m.textContent = t; m.className = 'on' };
+      if (!FORM_ENDPOINT) { say('Preview only: your details look complete, but online registration is not connected yet, so nothing was saved.'); return }
+      say('Sending…');
+      try {
+        const r = await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+        if (!r.ok) throw 0; f.reset(); sync(); say('Registered. See you at Cognitron!')
+      }
+      catch { say('Could not send. Please try again.') }
+    });
+    const clock = $('clock'), end = new Date('2027-01-06T00:00:00+05:30');
+    function tick() {
+      let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      clock.innerHTML = [['Days', s / 86400], ['Hours', s / 3600 % 24], ['Mins', s / 60 % 60], ['Secs', s % 60]].map(([n, v]) => `<div><b>${String(Math.floor(v)).padStart(2, '0')}</b>${n}</div>`).join('')
+    }
+    tick(); setInterval(tick, 1000);
+    const c = $('net'), x = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)').matches; let W, H, P = [];
+    function size() { W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; P = Array.from({ length: Math.min(90, W / 13) }, () => ({ x: Math.random() * W, y: Math.random() * H, u: Math.random() - .5, v: Math.random() - .5 })) }
+    function draw() {
+      x.clearRect(0, 0, W, H); P.forEach((p, i) => {
+        p.x += p.u * .6; p.y += p.v * .6; if (p.x < 0 || p.x > W) p.u *= -1; if (p.y < 0 || p.y > H) p.v *= -1;
+        for (let j = i + 1; j < P.length; j++) { const q = P[j], d = Math.hypot(p.x - q.x, p.y - q.y); if (d < 130) { x.strokeStyle = `rgba(255,255,255,${1 - d / 130})`; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke() } }
+        x.fillStyle = '#c8ff2e'; x.fillRect(p.x - 2, p.y - 2, 4, 4)
+      }); if (!still) requestAnimationFrame(draw)
+    }
+    size(); draw();
+    let rw = W; addEventListener('resize', () => { if (c.offsetWidth === rw && c.offsetHeight === H) return; size(); rw = W; if (still) draw() });
+
+  </script>
+  <script
+    type="module">const h = self.claude?.hot, $ = i => document.getElementById(i), v = e => /checkbox|radio/.test(e.type) ? e.checked : e.value, was = {}, t = {}, L = new Promise(r => addEventListener('DOMContentLoaded', r)).then(() => document.querySelectorAll('input,textarea,select').forEach(e => { if (/^[cr]|-o/.test(e.type) || !/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['', e.type, e.id, e.name, e.autocomplete, e.ariaLabel, e.placeholder, e.labels?.[0]?.textContent, ''].join().replace(/[A-Z]+/g, c => ' ' + c))) was[e.id] = v(e) })); let n = 0; for (const x of ['keydown', 'pointerdown']) addEventListener(x, e => e.isTrusted && (n = 0), true); addEventListener('input', e => { t[e.target.id] = 1; h?.snapshot(() => ({ _: Object.keys(t).filter(i => i in was && $(i)).map(i => [i, was[i], v($(i))]), n: n + 1 })) }, true); h?.ready(async d => { await L; if ((n = d.n | 0) < 9) d._?.forEach(([i, a, b]) => { const e = $(i), c = e && v(e); if (e && was[i] === a && c !== b) if (b === !!b) e.click(); else if (e.value = b, e.value !== b) e.value = c; else for (const x of ['input', 'change']) e.dispatchEvent(new Event(x, { bubbles: true })) }) })</script>
+</body>
+
+</html>
